@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emberfall — a complete 2D survival game. Gather, build a campfire, and survive the wolves until dawn. Plays offline in a desktop browser.">
+<title>Emberfall — Survive the Long Night</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="titleScreen" class="overlay">
+    <h1>EMBERFALL</h1>
+    <p class="tagline">Survive the long night</p>
+    <p class="story">You wake in a pine forest with an axe, an empty belly and a
+      long night ahead. Chop wood, mine stone, pick berries. Build a campfire
+      before dark — the wolves hunt when the sun goes down.</p>
+    <div class="controls">
+      <p><b>WASD / arrows</b> — move &nbsp;·&nbsp; <b>Mouse</b> — aim &nbsp;·&nbsp; <b>Click / Space</b> — swing axe</p>
+      <p><b>E</b> — gather &nbsp;·&nbsp; <b>Q</b> — eat berries &nbsp;·&nbsp; <b>C</b> — cook meat at a fire</p>
+      <p><b>1</b> Campfire &nbsp;·&nbsp; <b>2</b> Shelter &nbsp;·&nbsp; <b>3</b> Spikes &nbsp;·&nbsp; <b>4</b> Torch &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</p>
+    </div>
+    <button id="startBtn" type="button">Begin — Day 1</button>
+    <p class="foot">A complete survival game. No account, no network — it plays offline.</p>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <h1>PAUSED</h1>
+    <p class="story">The forest waits. Your fire does not.</p>
+    <button id="resumeBtn" type="button">Resume</button>
+  </div>
+
+  <div id="overScreen" class="overlay hidden">
+    <h1>THE NIGHT TOOK YOU</h1>
+    <p id="overStats" class="story"></p>
+    <button id="restartBtn" type="button">Try again — a new dawn</button>
+  </div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
