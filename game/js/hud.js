@@ -153,7 +153,14 @@ export function drawHud(ctx, game, W, H) {
     if ((b.kind === 'campfire' || b.kind === 'shelter') &&
         Math.hypot(player.x - b.x, player.y - b.y) < 150) nearFire = true;
   }
-  if (nearFire && player.hp < player.maxHp) {
+  // A closing wolf outranks the fire's comfort: warn first.
+  let wolfNear = false;
+  for (const w of game.wolves) {
+    if (Math.hypot(player.x - w.x, player.y - w.y) < 260) wolfNear = true;
+  }
+  if (wolfNear) {
+    hint = 'Wolves are closing in — stay near your fire!';
+  } else if (nearFire && player.hp < player.maxHp) {
     hint = 'Warm by the fire — your health is recovering';
   }
   if (player.gatherTarget) {
@@ -192,5 +199,4 @@ export function drawHud(ctx, game, W, H) {
     ctx.fillText(warn, W / 2, 84);
     ctx.restore();
   }
-  void buildings;
 }

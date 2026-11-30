@@ -239,15 +239,26 @@ function drawWolf(ctx, w, light, t) {
   const bob = Math.sin(t * 8 + w.x * 0.05) * 2;
   ctx.save();
   ctx.translate(w.x, w.y + bob * 0.4);
-  const body = w.flash > 0 ? '#d8d8d8' : groundColor(light.level, [104, 108, 118]);
+  // Wolves must stay readable at night: floor the body brightness so the
+  // grey coat never sinks into the dark ground (never below ~rgb(90,95,105)).
+  const d = 0.35 + light.level * 0.65;
+  const body = w.flash > 0 ? '#d8d8d8' : 'rgb(' +
+    Math.max(90, Math.floor(104 * d)) + ',' +
+    Math.max(95, Math.floor(108 * d)) + ',' +
+    Math.max(105, Math.floor(118 * d)) + ')';
   ctx.fillStyle = body;
   // Body and head, facing the player is implied by the ear tufts.
+  // A dark outline keeps the silhouette legible against night ground.
+  ctx.strokeStyle = 'rgba(12, 14, 18, 0.9)';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.ellipse(0, 0, 25, 13, 0, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
   ctx.beginPath();
   ctx.arc(24, -5, 12, 0, Math.PI * 2);
   ctx.fill();
+  ctx.stroke();
   // Ears
   ctx.beginPath();
   ctx.moveTo(17, -14); ctx.lineTo(20, -26); ctx.lineTo(26, -14);
@@ -266,11 +277,13 @@ function drawWolf(ctx, w, light, t) {
   ctx.moveTo(-12, 10); ctx.lineTo(-12, 19 + bob);
   ctx.moveTo(12, 10); ctx.lineTo(12, 19 - bob);
   ctx.stroke();
-  // Eyes: pale and visible at night
-  ctx.fillStyle = light.level < 0.5 ? '#ffe9a8' : '#2a2118';
+  // Eyes: larger and red at night so the threat reads at small scale.
+  const nightEyes = light.level < 0.5;
+  ctx.fillStyle = nightEyes ? '#ff5a3c' : '#2a2118';
+  const eyeR = nightEyes ? 3.5 : 2.5;
   ctx.beginPath();
-  ctx.arc(28, -7, 2.5, 0, Math.PI * 2);
-  ctx.arc(33, -7, 2.5, 0, Math.PI * 2);
+  ctx.arc(28, -7, eyeR, 0, Math.PI * 2);
+  ctx.arc(33, -7, eyeR, 0, Math.PI * 2);
   ctx.fill();
   // Health bar when hurt
   if (w.hp < w.maxHp) {
@@ -332,7 +345,6 @@ function drawPlayer(ctx, p, light, t, game) {
     ctx.fill();
   }
   ctx.restore();
-  void game;
 }
 
 function drawLighting(ctx, game, W, H, cam, light) {

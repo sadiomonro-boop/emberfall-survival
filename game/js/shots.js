@@ -19,6 +19,7 @@ export function applyShotPreset(game, preset) {
   game.shotMode = preset;
   game.frozen = true; // staged scenes hold still: no bites, no spawns, no drain
   // A generous starter kit so the cover shows a full inventory at a glance.
+  // Each preset carries its own stock, matching the story of its scene.
   player.wood = 14;
   player.stone = 9;
   player.berry = 6;
@@ -53,6 +54,11 @@ export function applyShotPreset(game, preset) {
     game.wolves.push(makeStagedWolf(1240, 690, 3));
     player.hp = 74;
     player.hunger = 61;
+    // A long night burns through supplies.
+    player.wood = 11;
+    player.stone = 7;
+    player.berry = 5;
+    player.meat = 3;
     return true;
   }
 
@@ -82,6 +88,11 @@ export function applyShotPreset(game, preset) {
     }
     addBuilding(buildings, 'campfire', 1150, 1000);
     addBuilding(buildings, 'spikes', 1300, 880);
+    // Early morning: barely anything gathered yet.
+    player.wood = 3;
+    player.stone = 2;
+    player.berry = 1;
+    player.meat = 0;
     return true;
   }
 
@@ -98,6 +109,11 @@ export function applyShotPreset(game, preset) {
     game.wolves.push(makeStagedWolf(1270, 840, 4));
     game.wolves.push(makeStagedWolf(1130, 820, 4));
     game.wolves.push(makeStagedWolf(1300, 960, 4));
+    // Supplies spent keeping the fire alive through the attack.
+    player.wood = 9;
+    player.stone = 6;
+    player.berry = 4;
+    player.meat = 1;
     return true;
   }
   return false;
@@ -109,7 +125,7 @@ function addBuilding(buildings, kind, x, y) {
 
 function makeStagedWolf(x, y, day) {
   return {
-    kind: 'wolf', x, y, radius: 15,
+    kind: 'wolf', x, y, radius: 17,
     hp: 26 + day * 4, maxHp: 26 + day * 4,
     speed: 120, state: 'chase', attackCooldown: 0,
     howl: 0, flash: 0, wanderA: 0, wanderT: 1,
